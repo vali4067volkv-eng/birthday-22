@@ -1,0 +1,377 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --pink:#ff4fd8;
+    --purple:#8b5cf6;
+    --white:#ffffff;
+    --dark:#090909;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:
+    "Segoe UI",
+    sans-serif;
+    background:#080808;
+    color:white;
+    position:relative;
+}
+
+/* ==================================
+   BACKGROUND
+================================== */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+
+    background:
+    radial-gradient(circle at 20% 20%, rgba(255,79,216,.2), transparent 30%),
+    radial-gradient(circle at 80% 20%, rgba(139,92,246,.18), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,.05), transparent 40%),
+    #080808;
+}
+
+.background::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    opacity:.08;
+
+    background-image:
+    repeating-linear-gradient(
+    45deg,
+    transparent 0 30px,
+    rgba(255,255,255,.15) 30px 31px
+    );
+}
+
+/* ==================================
+   PARTICLES
+================================== */
+
+.particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-2;
+}
+
+.particles::before,
+.particles::after{
+    content:"";
+
+    position:absolute;
+    width:200%;
+    height:200%;
+
+    background:
+    radial-gradient(circle,var(--pink) 1px,transparent 1px);
+
+    background-size:70px 70px;
+
+    opacity:.08;
+
+    animation:floatParticles 30s linear infinite;
+}
+
+.particles::after{
+    animation-direction:reverse;
+}
+
+@keyframes floatParticles{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-200px);
+    }
+}
+
+/* ==================================
+   GLASS
+================================== */
+
+.glass{
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 0 30px rgba(255,79,216,.12);
+
+    border-radius:24px;
+}
+
+/* ==================================
+   LANDING
+================================== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.hero-card{
+    max-width:850px;
+    text-align:center;
+    padding:60px 40px;
+}
+
+.hero h1{
+    font-size:clamp(2.6rem,7vw,5rem);
+    line-height:1.1;
+    margin-bottom:25px;
+
+    text-shadow:
+    0 0 10px var(--pink),
+    0 0 25px var(--purple);
+}
+
+.hero p{
+    font-size:1.2rem;
+    opacity:.9;
+    margin-bottom:40px;
+}
+
+/* ==================================
+   BUTTONS
+================================== */
+
+.neon-btn{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+    padding:16px 36px;
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--pink),
+    var(--purple)
+    );
+
+    box-shadow:
+    0 0 20px rgba(255,79,216,.6);
+
+    transition:.3s;
+}
+
+.neon-btn:hover{
+    transform:translateY(-3px) scale(1.03);
+
+    box-shadow:
+    0 0 35px rgba(255,79,216,.9);
+}
+
+.secondary{
+    margin-top:15px;
+}
+
+/* ==================================
+   QUEST
+================================== */
+
+.quest-container{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+.quest-card{
+    width:100%;
+    max-width:700px;
+    text-align:center;
+    padding:45px;
+}
+
+.question-number{
+    color:var(--pink);
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.quest-card h2{
+    margin-bottom:25px;
+    font-size:clamp(1.4rem,4vw,2rem);
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,.15);
+
+    background:rgba(255,255,255,.08);
+    color:white;
+
+    outline:none;
+    margin-bottom:20px;
+}
+
+#message{
+    min-height:30px;
+    margin:15px 0;
+    font-weight:600;
+}
+
+.hidden{
+    display:none;
+}
+
+/* ==================================
+   FINAL SCREEN
+================================== */
+
+.final-card{
+    text-align:center;
+    max-width:700px;
+    padding:50px 35px;
+}
+
+.final-card h1{
+    font-size:clamp(2rem,6vw,4rem);
+    margin-bottom:15px;
+
+    text-shadow:
+    0 0 20px var(--pink);
+}
+
+.final-card p{
+    margin-bottom:35px;
+}
+
+.qr-wrapper{
+    margin:20px auto 40px;
+
+    display:flex;
+    justify-content:center;
+}
+
+.qr-wrapper img{
+    width:min(320px,80vw);
+
+    border-radius:20px;
+    padding:15px;
+
+    background:white;
+
+    box-shadow:
+    0 0 25px var(--pink),
+    0 0 50px var(--purple);
+
+    animation:qrAppear 1.2s ease;
+}
+
+@keyframes qrAppear{
+    from{
+        opacity:0;
+        transform:scale(.6);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* ==================================
+   ANIMATIONS
+================================== */
+
+.fade-in{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ==================================
+   CONFETTI
+================================== */
+
+#confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+/* ==================================
+   MOBILE
+================================== */
+
+@media (max-width:768px){
+
+    .hero-card{
+        padding:40px 25px;
+    }
+
+    .quest-card{
+        padding:30px 20px;
+    }
+
+    .final-card{
+        padding:35px 20px;
+    }
+}
+.gift-link-wrapper{
+    margin:30px 0 40px;
+    display:flex;
+    justify-content:center;
+}
+
+.gift-link{
+    display:inline-block;
+    padding:18px 24px;
+    max-width:100%;
+    word-break:break-word;
+
+    text-decoration:none;
+    color:#fff;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 0 20px rgba(255,79,216,.4),
+        0 0 40px rgba(139,92,246,.25);
+
+    transition:.3s;
+}
+
+.gift-link:hover{
+    transform:translateY(-3px);
+    box-shadow:
+        0 0 30px rgba(255,79,216,.8),
+        0 0 60px rgba(139,92,246,.5);
+}

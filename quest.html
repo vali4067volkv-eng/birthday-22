@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background"></div>
+<div class="particles"></div>
+
+<div class="quest-container">
+
+    <div class="glass quest-card fade-in" id="quizBox">
+
+        <div id="questionNumber" class="question-number"></div>
+
+        <h2 id="questionText"></h2>
+
+        <input
+            type="text"
+            id="answerInput"
+            placeholder="Введите ответ..."
+        >
+
+        <button id="checkBtn" class="neon-btn">
+            Проверить
+        </button>
+
+        <div id="message"></div>
+
+        <button
+            id="nextBtn"
+            class="neon-btn secondary hidden"
+        >
+            Следующий вопрос
+        </button>
+
+    </div>
+
+    <div id="finalScreen" class="final-screen hidden">
+
+        <div class="glass final-card">
+
+            <h1>Ты справилась 🎉</h1>
+
+            <p>Последний шаг к твоему подарку</p>
+
+           <div class="gift-link-wrapper">
+    <a
+        href="https://telegra.ph/birthday-22-06-03"
+        target="_blank"
+        class="gift-link"
+    >
+        https://telegra.ph/birthday-22-06-03
+    </a>
+</div>
+
+            <a
+                id="giftBtn"
+                class="neon-btn"
+                target="_blank"
+            >
+                Открыть подарок
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script src="script.js"></script>
+
+</body>
+</html>
